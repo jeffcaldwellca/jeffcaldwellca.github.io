@@ -75,11 +75,22 @@ a.text-danger:not(.nav-link):hover,
   white-space: nowrap;
 }
 
-/* ── Project lists: labels in a left gutter ──
-   Each group is a Bootstrap row: the label takes the narrow left column and
-   the list the rest, so the labels line up and no separators are needed.
-   Below sm the label sits on its own line above its list. The labels are
-   headings for screen-reader navigation but look like body text. */
+/* ── Homepage header: the photo and links sit small beside the intro ── */
+@media (min-width: 768px) {
+  .home-header {
+    margin-bottom: 0.5rem;
+  }
+
+  .home-header .sidebar-img {
+    max-height: 180px;
+  }
+}
+
+/* ── Project lists: labels in a left column ──
+   Each group is a Bootstrap row whose columns match the header's, so the
+   labels line up under the photo and the lists under the intro. Below md
+   the label sits on its own line above its list. The labels are headings
+   for screen-reader navigation but look like body text. */
 .project-label {
   font-size: 1rem;
   font-weight: normal;
@@ -87,20 +98,29 @@ a.text-danger:not(.nav-link):hover,
   margin-bottom: 0.25rem;
 }
 
-.project-label--sub {
-  padding-left: 2ch;
-  color: var(--bs-secondary-color);
-}
-
-@media (min-width: 576px) {
+@media (min-width: 768px) {
   .project-label {
     margin-bottom: 0;
   }
+}
 
-  /* "open source" heads its own line above the web and desktop rows */
-  .project-label.project-label--group {
-    margin-bottom: 0.25rem;
-  }
+/* ── Section separator: an ascii rule between the project groups ──
+   Left-aligned with the labels so it reads as part of the text flow.
+   The list above already carries 1rem of bottom margin, so only the
+   bottom margin is set here to keep the rhythm at one line-gap each side. */
+.section-sep {
+  border: 0;
+  height: auto;
+  opacity: 1;
+  margin: 0 0 1rem;
+  color: inherit;
+  text-align: left;
+  line-height: 1;
+}
+
+.section-sep::before {
+  content: "~";
+  font-size: 1rem;
 }
 
 /* ── Sidebar ── */
